@@ -43,11 +43,13 @@ def ia_session():
 def _fetch_window(session, q, rows=1000):
     """Yield docs for one query, paginating. Caller guarantees numFound <= ~10000
     (archive.org rejects deeper offsets with HTTP 507)."""
-    start, total = 0, None
+    # NOTE: archive.org's current search backend ignores `start=` (returns
+    # page 1 repeatedly) but honours `page=` (1-based). Use page.
+    page, total = 1, None
     while True:
         r = session.get(IA_SEARCH, params={
             "q": q, "fl[]": ["identifier", "title", "date"], "rows": rows,
-            "start": start, "sort[]": "date asc", "output": "json"}, timeout=60)
+            "page": page, "sort[]": "date asc", "output": "json"}, timeout=60)
         r.raise_for_status()
         resp = r.json()["response"]
         if total is None:
@@ -56,9 +58,9 @@ def _fetch_window(session, q, rows=1000):
         if not docs:
             return total
         yield docs
-        start += len(docs)
-        if start >= total:
+        if page * rows >= total:
             return total
+        page += 1
         time.sleep(0.3)
 
 
