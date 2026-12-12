@@ -32,7 +32,7 @@ except ImportError:
 IA_SEARCH = "https://archive.org/advancedsearch.php"
 DATE_IN_ID = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 PART_IN_TITLE = re.compile(r"Part\s+([^,]+)", re.I)
-DEPT_IN_DESC = re.compile(r"Department:\s*([^<]+)", re.I)
+DEPT_IN_DESC = re.compile(r"Department:\s*(.+?)(?:\s+Part Number:|\s+Title:|\s+Gazette Source:|$)", re.I)
 TITLE_IN_DESC = re.compile(r"\bTitle:\s*([^<]+)", re.I)
 
 
