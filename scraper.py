@@ -40,11 +40,9 @@ def ia_session():
     return s
 
 
-def fetch_series(session, prefix, since_date=None, rows=1000):
-    """Yield docs for one IA identifier prefix, paginated. since_date 'YYYY-MM-DD' or None."""
-    q = f"identifier:{prefix}*"
-    if since_date:
-        q += f" AND date:[{since_date} TO *]"
+def _fetch_window(session, q, rows=1000):
+    """Yield docs for one query, paginating. Caller guarantees numFound <= ~10000
+    (archive.org rejects deeper offsets with HTTP 507)."""
     start, total = 0, None
     while True:
         r = session.get(IA_SEARCH, params={
@@ -54,15 +52,59 @@ def fetch_series(session, prefix, since_date=None, rows=1000):
         resp = r.json()["response"]
         if total is None:
             total = resp["numFound"]
-            print(f"  {prefix}: {total} items")
         docs = resp["docs"]
         if not docs:
-            break
+            return total
         yield docs
         start += len(docs)
         if start >= total:
-            break
+            return total
         time.sleep(0.3)
+
+
+def _count(session, q):
+    r = session.get(IA_SEARCH, params={"q": q, "fl[]": ["identifier"], "rows": 0, "output": "json"}, timeout=60)
+    r.raise_for_status()
+    return r.json()["response"]["numFound"]
+
+
+def fetch_series(session, prefix, since_date=None, rows=1000):
+    """Yield docs for one IA identifier prefix, windowed by year (month-split
+    when a year exceeds IA's ~10k pagination cap), then paginated."""
+    base_q = f"identifier:{prefix}*"
+    if since_date:
+        base_q += f" AND date:[{since_date} TO *]"
+    total = _count(session, base_q)
+    print(f"  {prefix}: {total} items")
+    if total == 0:
+        return
+    # discover year range cheaply
+    lo = session.get(IA_SEARCH, params={"q": base_q, "fl[]": ["date"], "rows": 1,
+                                        "sort[]": "date asc", "output": "json"}, timeout=60).json()
+    hi = session.get(IA_SEARCH, params={"q": base_q, "fl[]": ["date"], "rows": 1,
+                                        "sort[]": "date desc", "output": "json"}, timeout=60).json()
+    def _yr(resp):
+        try:
+            return int(resp["response"]["docs"][0]["date"][:4])
+        except Exception:
+            return None
+    y0, y1 = _yr(lo), _yr(hi)
+    if y0 is None or y1 is None:
+        yield from _fetch_window(session, base_q, rows)
+        return
+    for year in range(y0, y1 + 1):
+        yq = f"{base_q} AND date:[{year}-01-01 TO {year}-12-31]"
+        ytotal = _count(session, yq)
+        if ytotal == 0:
+            continue
+        print(f"    {year}: {ytotal} items")
+        if ytotal <= 9000:
+            yield from _fetch_window(session, yq, rows)
+        else:
+            for month in range(1, 13):
+                mq = f"{base_q} AND date:[{year}-{month:02d}-01 TO {year}-{month:02d}-28]"
+                if _count(session, mq):
+                    yield from _fetch_window(session, mq, rows)
 
 
 def doc_to_row(doc, prefix):
