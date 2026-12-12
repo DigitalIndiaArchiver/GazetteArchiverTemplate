@@ -85,7 +85,8 @@
       var href = r.w && !r.u ? r.w : r.u;
       var note = r.w && !r.u ? L.archived : '';
       return '<li><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(r.t || (L.issue + r.i)) + '</a>' +
-        ' <span class="small">' + L.issue + esc(r.i) + ' · ' + esc(r.d) + ' · ' + esc(r.k) + (note ? ' · ' + note : '') + '</span></li>';
+        ' <span class="small">' + L.issue + esc(r.i) + ' · ' + esc(r.d) + ' · ' + esc(r.k) + (note ? ' · ' + note : '') + '</span>' +
+        (r.h ? ' <a href="' + esc(r.h) + '" target="_blank" rel="noopener">HTML</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   function runSearch() {
