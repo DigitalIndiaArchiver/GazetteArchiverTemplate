@@ -11,4 +11,9 @@ STATE = {
     # Internet Archive identifier prefixes (collection: gazetteofindia).
     # Series follow Public Resource's daily archival patterns; see STATES.md.
     "prefixes": ["in.gazette.kerala_new.", "in.gazette.keralacompose."],
+    # Servants of Knowledge HTML/table conversions, keyed by IA identifier
+    # (egazette.servantsofknowledge.in/details/<identifier>/). Only series
+    # whose identifiers match their slug scheme belong here.
+    "html_base_url": "https://egazette.servantsofknowledge.in/details/",
+    "html_prefixes": ["in.gazette.kerala_new.", "in.gazette.keralacompose."],
 }

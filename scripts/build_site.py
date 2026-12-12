@@ -86,10 +86,16 @@ def landing_data(db_path):
     samples = [dict(r) for r in conn.execute("""
         SELECT identifier, date, title, part, series, ia_url FROM entries
         WHERE title IS NOT NULL AND title != '' ORDER BY date DESC, identifier DESC LIMIT 5""")]
+    _html_base = STATE.get("html_base_url", "")
+    _html_prefixes = STATE.get("html_prefixes", [])
+    def _html_url(ident):
+        if _html_base and any(ident.startswith(pfx) for pfx in _html_prefixes):
+            return _html_base + ident + "/"
+        return ""
     search = [{
         "i": (r["identifier"].split(".")[-1] if r["identifier"] else ""),
         "d": r["date"] or "", "t": r["title"] or "",
-        "u": r["ia_url"] or "", "w": "",
+        "u": r["ia_url"] or "", "w": "", "h": _html_url(r["identifier"]),
         "k": " · ".join(x for x in [r["series"], r["part"]] if x),
     } for r in conn.execute(
         "SELECT identifier, date, title, part, series, ia_url FROM entries ORDER BY date, identifier")]
