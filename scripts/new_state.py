@@ -29,7 +29,7 @@ def main():
     if target.exists():
         print(f"target exists: {target}", file=sys.stderr)
         return 2
-    shutil.copytree(ROOT, target, ignore=shutil.ignorepatterns(*EXCLUDE, "*.db", "*.pyc"))
+    shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(*EXCLUDE, "*.db", "*.pyc"))
     (target / "data").mkdir(exist_ok=True)
     cfg = f'''"""Per-state configuration. Edit only this file (and README title)."""
 
