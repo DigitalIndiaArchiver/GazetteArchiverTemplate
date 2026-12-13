@@ -39,6 +39,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("archive entries", page)
             self.assertTrue((out / "dashboard.html").exists())
             self.assertTrue((out / "llms.txt").exists())
+            self.assertTrue((out / "embeddings.bin").exists())
+            self.assertTrue((out / "issuers.json").exists())
+            self.assertIn('id="search-mode"', page)
             self.assertTrue((out / ".well-known" / "security.txt").exists())
             import json
             idx = json.loads((out / "search-index.json").read_text(encoding="utf-8"))
