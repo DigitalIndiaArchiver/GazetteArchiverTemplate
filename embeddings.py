@@ -116,6 +116,7 @@ def build_from_documents(docs, out_dir):
         centroid = (centroid / norm).astype(np.float32)
         issuers.append({"issuer": issuer, "count": len(idxs),
                         "vector": [round(float(x), 4) for x in centroid]})
+    issuers = issuers[:200]  # top issuers by count; full set is derivable from the DB
     (out / "issuers.json").write_text(json.dumps(issuers, ensure_ascii=False), encoding="utf-8")
     return {"documents": len(docs), "issuers": len(issuers), "issuer_rows": issuers,
             "embeddings_bytes": (out / "embeddings.bin").stat().st_size}
