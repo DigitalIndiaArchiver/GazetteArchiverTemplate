@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-12-15T00:17:18.317854+00:00",
+  "repo": "DigitalIndiaArchiver/KLGazette",
+  "branch": "main",
+  "stats": {
+    "total": 662,
+    "live": 273,
+    "dead404": 0,
+    "unchecked": 0,
+    "last_checked": "2026-12-15T00:05:49.081532+00:00",
+    "date_min": "2026-11-16",
+    "date_max": "2026-12-14",
+    "by_year": [
+      {
+        "year": 2026,
+        "total": 662,
+        "live": 273,
+        "unchecked": 0,
+        "dead404": 0
+      }
+    ],
+    "by_series": [
+      {
+        "series": "keralacompose",
+        "n": 662
+      }
+    ],
+    "years": [
+      2026
+    ]
+  },
+  "activity": {
+    "commits_by_month": [
+      {
+        "month": "2025-12",
+        "commits": 0
+      },
+      {
+        "month": "2026-01",
+        "commits": 0
+      },
+      {
+        "month": "2026-02",
+        "commits": 0
+      },
+      {
+        "month": "2026-03",
+        "commits": 0
+      },
+      {
+        "month": "2026-04",
+        "commits": 0
+      },
+      {
+        "month": "2026-05",
+        "commits": 0
+      },
+      {
+        "month": "2026-06",
+        "commits": 0
+      },
+      {
+        "month": "2026-07",
+        "commits": 0
+      },
+      {
+        "month": "2026-08",
+        "commits": 0
+      },
+      {
+        "month": "2026-09",
+        "commits": 0
+      },
+      {
+        "month": "2026-10",
+        "commits": 0
+      },
+      {
+        "month": "2026-11",
+        "commits": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "date": "2026-12-15",
+        "author": "GazetteArchiver Bot",
+        "subject": "Auto-refresh: 2026-12-15",
+        "sha": "d81f3d9"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "srikanthlogic",
+        "subject": "build: lazy embeddings import (numpy optional at build time) + numpy in requirements",
+        "sha": "1db81bd"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "srikanthlogic",
+        "subject": "embeddings: cap issuers.json to top 200 issuers by count",
+        "sha": "042b1e9"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "srikanthlogic",
+        "subject": "embeddings: document vectors + issuer centroids, semantic search mode, dashboard issuer similarity",
+        "sha": "978861d"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "fix: department regex also stops at Subject:/Office: (Karnataka desc format)",
+        "sha": "e881279"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "fix: department regex stops at Part Number/Title boundaries",
+        "sha": "47b48b5"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "scraper: parse department + description title from IA description into index",
+        "sha": "5edfb94"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "template: render HTML-conversion link in search results",
+        "sha": "9609323"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "template: link Servants of Knowledge HTML conversions by IA identifier (per-series)",
+        "sha": "52ac3b0"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "fix: paginate IA search with page= (start= is ignored by current backend)",
+        "sha": "ddc7422"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "fix: window IA pagination by year (offset cap 10k / HTTP 507)",
+        "sha": "3870884"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "fix: shutil.ignore_patterns for Python 3.14",
+        "sha": "4fccf2b"
+      }
+    ],
+    "contributors": {
+      "srikanthlogic": 11,
+      "GazetteArchiver Bot": 1,
+      "GazetteArchiver": 1
+    }
+  },
+  "runs": [
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "workflow_run",
+      "branch": "main",
+      "created_at": "2026-12-15T00:16:51Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49427566087",
+      "run_number": 7
+    },
+    {
+      "name": "Weekly Gazette Refresh",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "schedule",
+      "branch": "main",
+      "created_at": "2026-12-15T00:05:35Z",
+      "duration_min": 11.2,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49425753502",
+      "run_number": 1
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T01:50:05Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49053166488",
+      "run_number": 6
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T01:45:33Z",
+      "duration_min": 0.2,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49052776480",
+      "run_number": 5
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T19:38:45Z",
+      "duration_min": 0.2,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49017374526",
+      "run_number": 4
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T19:30:45Z",
+      "duration_min": 0.3,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49016551922",
+      "run_number": 3
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T19:30:36Z",
+      "duration_min": 0.2,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49016535524",
+      "run_number": 2
+    },
+    {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T18:52:48Z",
+      "duration_min": 0.2,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49012665893",
+      "run_number": 1
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T18:52:48Z",
+      "duration_min": 0.2,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/49012665887",
+      "run_number": 1
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "kerala.db",
+      "size_bytes": 389120,
+      "size": "380.0 KB",
+      "sha256": "5ccaa2d40394a3a92d7d6d5648c82828417915943a2c4b9ada03e57bd803bd83",
+      "modified_in_git": null,
+      "url": "artifacts/kerala.db",
+      "kind": "SQLite DB"
+    },
+    {
+      "file": "entries.csv",
+      "size_bytes": 188759,
+      "size": "184.3 KB",
+      "sha256": "c623812a1e68eb6d90961f200cc2e86dc5b7b7949da522985c494dcf9e9c6028",
+      "modified_in_git": null,
+      "url": "artifacts/entries.csv",
+      "kind": "CSV export"
+    },
+    {
+      "file": "REPORT.txt",
+      "size_bytes": 281,
+      "size": "281 B",
+      "sha256": "ea4968e3910bb6702246a6c555b041704982be5435bd6333600715eed93dcdfc",
+      "modified_in_git": null,
+      "url": "artifacts/REPORT.txt",
+      "kind": "Report"
+    }
+  ],
+  "state": {
+    "slug": "kerala",
+    "name": "Kerala Gazette",
+    "local_name": "\u0d15\u0d47\u0d30\u0d33 \u0d17\u0d38\u0d31\u0d4d\u0d31\u0d4d",
+    "repo": "DigitalIndiaArchiver/KLGazette",
+    "portal_url": "https://compose.kerala.gov.in/",
+    "languages": "English, Malayalam",
+    "prefixes": [
+      "in.gazette.kerala_new.",
+      "in.gazette.keralacompose."
+    ],
+    "html_base_url": "https://egazette.servantsofknowledge.in/details/",
+    "html_prefixes": [
+      "in.gazette.kerala_new.",
+      "in.gazette.keralacompose."
+    ]
+  },
+  "embeddings": {
+    "documents": 662,
+    "issuers": 60,
+    "embeddings_bytes": 169472
+  }
+}

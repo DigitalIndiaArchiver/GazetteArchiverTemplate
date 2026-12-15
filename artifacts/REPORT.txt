@@ -1,0 +1,10 @@
+  total: 662
+  live: 273
+  dead: 0
+  unchecked: 0
+  distinct_series: ['keralacompose']
+  by_year: {2026: {'total': 662, 'live': 273, 'unchecked': 0}}
+  by_series: {'keralacompose': 662}
+  last_checked: 2026-12-15T00:05:49.081532+00:00
+  date_min: 2026-11-16
+  date_max: 2026-12-14
