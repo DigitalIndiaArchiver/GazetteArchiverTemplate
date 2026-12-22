@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T13:58:47.124956+00:00",
+  "generated_at": "2026-12-22T05:55:50.123535+00:00",
   "repo": "DigitalIndiaArchiver/KLGazette",
   "branch": "main",
   "stats": {
@@ -165,10 +165,21 @@
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
+      "event": "schedule",
+      "branch": "main",
+      "created_at": "2026-12-22T05:55:36Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/50985372567",
+      "run_number": 10
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
       "event": "workflow_run",
       "branch": "main",
       "created_at": "2026-12-21T13:58:32Z",
-      "duration_min": 0.1,
+      "duration_min": 0.3,
       "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/50816615330",
       "run_number": 9
     },
@@ -299,7 +310,7 @@
       "file": "kerala.db",
       "size_bytes": 475136,
       "size": "464.0 KB",
-      "sha256": "379d9c0643a07e15867c207324fc622909bb73e600c9dbeff5d5f88461021eac",
+      "sha256": "f7c4f59643c00c74f7a8fb4a1c995a717c41ddaa9063671224a0ee2aaeb06f0c",
       "modified_in_git": null,
       "url": "artifacts/kerala.db",
       "kind": "SQLite DB"
