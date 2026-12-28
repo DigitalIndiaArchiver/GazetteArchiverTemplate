@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-22T05:55:50.123535+00:00",
+  "generated_at": "2026-12-28T15:21:01.491870+00:00",
   "repo": "DigitalIndiaArchiver/KLGazette",
   "branch": "main",
   "stats": {
-    "total": 827,
-    "live": 419,
+    "total": 974,
+    "live": 507,
     "dead404": 0,
     "unchecked": 0,
-    "last_checked": "2026-12-21T13:57:01.908980+00:00",
+    "last_checked": "2026-12-28T15:18:19.595965+00:00",
     "date_min": "2026-11-16",
-    "date_max": "2026-12-19",
+    "date_max": "2026-12-26",
     "by_year": [
       {
         "year": 2026,
-        "total": 827,
-        "live": 419,
+        "total": 974,
+        "live": 507,
         "unchecked": 0,
         "dead404": 0
       }
@@ -22,7 +22,7 @@
     "by_series": [
       {
         "series": "keralacompose",
-        "n": 827
+        "n": 974
       }
     ],
     "years": [
@@ -81,6 +81,12 @@
       }
     ],
     "recent_commits": [
+      {
+        "date": "2026-12-28",
+        "author": "GazetteArchiver Bot",
+        "subject": "Auto-refresh: 2026-12-28",
+        "sha": "67bc003"
+      },
       {
         "date": "2026-12-21",
         "author": "GazetteArchiver Bot",
@@ -146,17 +152,11 @@
         "author": "srikanthlogic",
         "subject": "fix: paginate IA search with page= (start= is ignored by current backend)",
         "sha": "ddc7422"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "srikanthlogic",
-        "subject": "fix: window IA pagination by year (offset cap 10k / HTTP 507)",
-        "sha": "3870884"
       }
     ],
     "contributors": {
       "srikanthlogic": 11,
-      "GazetteArchiver Bot": 2,
+      "GazetteArchiver Bot": 3,
       "GazetteArchiver": 1
     }
   },
@@ -165,10 +165,32 @@
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
+      "event": "workflow_run",
+      "branch": "main",
+      "created_at": "2026-12-28T15:20:45Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/52324741033",
+      "run_number": 11
+    },
+    {
+      "name": "Weekly Gazette Refresh",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "schedule",
+      "branch": "main",
+      "created_at": "2026-12-28T15:17:41Z",
+      "duration_min": 3.0,
+      "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/52324187944",
+      "run_number": 3
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
       "event": "schedule",
       "branch": "main",
       "created_at": "2026-12-22T05:55:36Z",
-      "duration_min": 0.1,
+      "duration_min": 0.3,
       "html_url": "https://github.com/DigitalIndiaArchiver/GazetteArchiverTemplate/actions/runs/50985372567",
       "run_number": 10
     },
@@ -308,18 +330,18 @@
   "artifacts": [
     {
       "file": "kerala.db",
-      "size_bytes": 475136,
-      "size": "464.0 KB",
-      "sha256": "f7c4f59643c00c74f7a8fb4a1c995a717c41ddaa9063671224a0ee2aaeb06f0c",
+      "size_bytes": 561152,
+      "size": "548.0 KB",
+      "sha256": "6861ddbeb318005d829c3570af1da6357d74fb64cb72deb434a0d874889c226e",
       "modified_in_git": null,
       "url": "artifacts/kerala.db",
       "kind": "SQLite DB"
     },
     {
       "file": "entries.csv",
-      "size_bytes": 235746,
-      "size": "230.2 KB",
-      "sha256": "1a6dea32b1d7ab96dd6081a942cddadd120330ac8b23e2bee7095c73c0c670bb",
+      "size_bytes": 277734,
+      "size": "271.2 KB",
+      "sha256": "40d67f60e17e1bc016761c3f6bcb614656bba07ab9e001e534c5436295e21c9b",
       "modified_in_git": null,
       "url": "artifacts/entries.csv",
       "kind": "CSV export"
@@ -328,7 +350,7 @@
       "file": "REPORT.txt",
       "size_bytes": 281,
       "size": "281 B",
-      "sha256": "0ba74c1ea16cd06f2596bdcc1d9f3806c412529ba78083011dc97984ad519d07",
+      "sha256": "d79b4e19701d9cb964c063f3708ef1aa47df721640365e48948708aa935b47f0",
       "modified_in_git": null,
       "url": "artifacts/REPORT.txt",
       "kind": "Report"
@@ -352,8 +374,8 @@
     ]
   },
   "embeddings": {
-    "documents": 827,
-    "issuers": 66,
-    "embeddings_bytes": 211712
+    "documents": 974,
+    "issuers": 70,
+    "embeddings_bytes": 249344
   }
 }
